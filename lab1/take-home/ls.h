@@ -2,17 +2,25 @@
 #define LS_H
 
 #include <stdbool.h>
+#include <stddef.h>
 
-// Represents the Ls "object" state
+// Equivalent to Ls::StringMatrix
 typedef struct {
-    bool a_;
-    bool l_;
-    bool R_;
+    char*** data;
+    size_t rows;
+    size_t cols;
+} StringMatrix;
+
+typedef struct {
+    bool a;
+    bool l;
+    bool R;
 } Ls;
 
-// Function prototypes
-void Ls_Init(Ls* self, bool a, bool l, bool R);
-void Ls_Print(char*** matrix, int rows, int* cols_per_row);
-char*** Ls_Run(Ls* self, const char* path, int* out_rows, int** out_cols);
+// Function Prototypes
+void Ls_Init(Ls* ls, bool a, bool l, bool R);
+StringMatrix Ls_Run(Ls* ls, const char* path);
+void Ls_Print(const StringMatrix* matrix);
+void FreeStringMatrix(StringMatrix* matrix);
 
 #endif
